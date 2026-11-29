@@ -1,720 +1,966 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Ala Venkata Soumya | Digital Marketing Specialist</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Ala Venkata Soumya, ROI-driven Digital Marketer skilled in Meta Ads, WhatsApp, IVR & SMS campaigns.">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #1a3c5e;
-            --secondary: #007bff;
-            --accent: #ff6f61;
-            --accent2: #00c4b4;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #2d3748;
-            --text-light: #718096;
-            --border: #e2e8f0;
-            --gradient: linear-gradient(135deg, #007bff 0%, #ff6f61 100%);
-            --shadow: 0 8px 32px rgba(26, 60, 94, 0.1);
-        }
-        html, body {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-            width: 100%;
-            overflow-x: hidden;
-        }
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Roboto', sans-serif;
-            line-height: 1.6;
-        }
-        a {
-            color: inherit;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-        }
-        header {
-            background: var(--card);
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 100;
-            box-shadow: 0 2px 8px rgba(26, 60, 94, 0.06);
-        }
-        .navbar {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 64px;
-            padding: 0 4vw;
-        }
-        .navbar .logo {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(1.4rem, 4vw, 1.6rem);
-            color: var(--accent);
-            letter-spacing: 0.5px;
-            font-weight: 600;
-            transition: transform 0.3s ease;
-        }
-        .navbar .logo:hover {
-            transform: scale(1.05);
-        }
-        .navbar ul {
-            display: flex;
-            gap: clamp(1.5vw, 2vw, 2.5vw);
-            list-style: none;
-            align-items: center;
-            margin: 0;
-        }
-        .navbar li a {
-            color: var(--primary);
-            font-weight: 500;
-            font-size: clamp(0.9rem, 2.5vw, 1rem);
-            padding: 8px 14px;
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-        .navbar li a.active, .navbar li a:hover {
-            background: var(--gradient);
-            color: #fff;
-            transform: scale(1.05);
-        }
-        /* Hero */
-        .hero {
-            min-height: 60vh;
-            background: var(--gradient), url('https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 64px 4vw 40px;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(26, 60, 94, 0.15) 0%, rgba(0, 123, 255, 0.2) 80%);
-            z-index: 0;
-        }
-        .hero-content {
-            max-width: 900px;
-            padding: 40px 20px;
-            text-align: center;
-            z-index: 1;
-            position: relative;
-        }
-        .hero h1 {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(2rem, 6vw, 3rem);
-            font-weight: 600;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-        }
-        .hero h2 {
-            font-size: clamp(1rem, 3vw, 1.2rem);
-            font-weight: 400;
-        }
-        .hero .desc {
-            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
-            color: #e6f1ff;
-            opacity: 0.95;
-            max-width: 600px;
-            margin: 1.5rem auto 2rem auto;
-        }
-        .hero-img {
-            width: clamp(100px, 20vw, 120px);
-            height: clamp(100px, 20vw, 120px);
-            border-radius: 50%;
-            margin: 20px auto 0;
-            box-shadow: 0 6px 20px rgba(26, 60, 94, 0.12);
-            object-fit: cover;
-            border: 3px solid var(--accent);
-            transition: transform 0.3s ease;
-        }
-        .hero-img:hover {
-            transform: scale(1.1);
-        }
-        section {
-            padding: clamp(40px, 8vh, 60px) 0;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 4vw;
-        }
-        /* About Section */
-        .about-grid {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: clamp(20px, 5vw, 40px);
-            justify-content: center;
-        }
-        .about-image {
-            min-width: 200px;
-            max-width: clamp(240px, 30vw, 280px);
-        }
-        .about-image img {
-            width: 100%;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease;
-        }
-        .about-image img:hover {
-            transform: scale(1.05);
-        }
-        .about-content {
-            flex: 2 1 320px;
-            min-width: 260px;
-        }
-        .about-content h3 {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(1.5rem, 4vw, 1.7rem);
-            margin-bottom: 12px;
-            color: var(--primary);
-        }
-        .about-content p, .about-content ul {
-            font-size: clamp(0.95rem, 2.5vw, 1rem);
-        }
-        .about-content ul {
-            margin: 12px 0;
-            color: var(--text-light);
-        }
-        .about-content ul li {
-            margin-bottom: 8px;
-        }
-        .about-content .cta-link {
-            display: inline-block;
-            margin-top: 16px;
-            padding: 10px 28px;
-            border-radius: 20px;
-            background: var(--accent);
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(255, 111, 97, 0.15);
-            font-weight: 500;
-            font-size: clamp(0.95rem, 2.5vw, 1rem);
-            transition: all 0.3s ease;
-        }
-        .about-content .cta-link:hover {
-            background: var(--secondary);
-            transform: scale(1.05);
-        }
-        /* Skills, Services, Expertise */
-        .section-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: clamp(1.8rem, 5vw, 2rem);
-            color: var(--primary);
-            text-align: center;
-            margin-bottom: 12px;
-        }
-        .section-sub {
-            color: var(--text-light);
-            text-align: center;
-            font-size: clamp(0.95rem, 2.5vw, 1.05rem);
-            margin-bottom: 24px;
-        }
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: clamp(20px, 4vw, 28px);
-        }
-        .skill-card {
-            background: var(--card);
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            padding: 1.8rem 1.2rem;
-            transition: all 0.3s ease;
-        }
-        .skill-card:hover {
-            transform: translateY(-8px) scale(1.015);
-            box-shadow: 0 10px 30px rgba(26, 60, 94, 0.12);
-        }
-        .skill-card h4 {
-            font-size: clamp(1.1rem, 3vw, 1.2rem);
-            color: var(--accent);
-            font-weight: 500;
-            margin-bottom: 0.5em;
-        }
-        .skill-card ul {
-            font-size: clamp(0.95rem, 2.5vw, 1rem);
-            color: var(--text-light);
-            margin-left: 14px;
-        }
-        .skill-card ul li {
-            margin-bottom: 8px;
-        }
-        /* Projects Section */
-        .projects-section {
-            background: var(--bg);
-        }
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: clamp(16px, 3vw, 24px);
-            margin-top: 1.8rem;
-        }
-        @media (min-width: 1024px) {
-            .project-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-        .project-card {
-            background: var(--card);
-            border-radius: 10px;
-            box-shadow: var(--shadow);
-            padding-bottom: 8px;
-            transition: all 0.3s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-6px) scale(1.015);
-            box-shadow: 0 10px 30px rgba(26, 60, 94, 0.14);
-        }
-        .project-icon {
-            width: 100%;
-            height: 120px;
-            border-radius: 10px 10px 0 0;
-            background: var(--accent2);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .project-icon .material-icons {
-            font-size: clamp(48px, 10vw, 56px);
-            color: #fff;
-        }
-        .project-body {
-            padding: 1.2rem 1rem;
-        }
-        .project-body h5 {
-            color: var(--accent);
-            font-size: clamp(1rem, 2.5vw, 1.05rem);
-            margin-bottom: 10px;
-        }
-        .project-body p {
-            color: var(--text-light);
-            font-size: clamp(0.9rem, 2.5vw, 0.95rem);
-        }
-        /* Certifications */
-        .cert-section {
-            background: #edf2f7;
-        }
-        .cert-list {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: clamp(16px, 3vw, 24px);
-            margin-top: 24px;
-        }
-        .cert-card {
-            padding: 1.8rem 1.5rem;
-            background: var(--card);
-            border-radius: 8px;
-            box-shadow: 0 2px 16px rgba(26, 60, 94, 0.08);
-            text-align: center;
-            min-width: 220px;
-            max-width: 300px;
-            flex: 1;
-            transition: all 0.3s ease;
-        }
-        .cert-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 8px 24px rgba(26, 60, 94, 0.12);
-        }
-        .cert-card h4 {
-            color: var(--accent);
-            font-size: clamp(1rem, 2.5vw, 1.05rem);
-            font-weight: 500;
-        }
-        .cert-card .org {
-            color: var(--text-light);
-            font-size: clamp(0.9rem, 2.5vw, 0.95rem);
-            margin-top: 6px;
-        }
-        .testimonial-section {
-            background: var(--gradient);
-            color: white;
-            padding: clamp(40px, 8vh, 60px) 0;
-        }
-        .testimonial-card {
-            max-width: 700px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: clamp(24px, 5vw, 36px) clamp(20px, 5vw, 32px);
-            box-shadow: 0 8px 24px rgba(26, 60, 94, 0.12);
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        .testimonial-card:hover {
-            transform: scale(1.02);
-        }
-        .testimonial-card p {
-            font-size: clamp(1rem, 3vw, 1.15rem);
-            font-style: italic;
-            margin-bottom: 16px;
-        }
-        .testimonial-author {
-            font-weight: 500;
-            color: #fff;
-            font-size: clamp(0.95rem, 2.5vw, 1rem);
-        }
-        /* Contact Icons */
-        .contact-short {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 2.5rem;
-            padding: clamp(40px, 8vh, 60px) 0 clamp(24px, 5vh, 40px);
-            background: var(--gradient);
-            color: #fff;
-        }
-        .contact-icon {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            justify-content: center;
-        }
-        .contact-icon:hover {
-            transform: scale(1.1);
-        }
-        .material-icons {
-            font-size: clamp(2.5rem, 8vw, 3rem) !important;
-            color: #fff;
-            border-radius: 50%;
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 4px 20px rgba(26, 60, 94, 0.1);
-            margin-bottom: 10px;
-            transition: all 0.3s ease;
-        }
-        .contact-label {
-            color: #fff;
-            opacity: 0.85;
-            font-size: clamp(0.9rem, 2.5vw, 0.95rem);
-        }
-        footer {
-            background: var(--primary);
-            color: #d6e4ff;
-            text-align: center;
-            padding: clamp(1.5rem, 4vw, 2rem) 2vw;
-            font-size: clamp(0.9rem, 2.5vw, 0.95rem);
-            letter-spacing: 0.2px;
-        }
-        /* Responsive Design */
-        @media (max-width: 1024px) {
-            .navbar {
-                height: 56px;
-                padding: 0 3vw;
-            }
-            .hero {
-                min-height: 50vh;
-                padding-top: 56px;
-            }
-            .hero-content {
-                padding: 30px 15px;
-            }
-            .about-grid {
-                flex-direction: column;
-                gap: 20px;
-            }
-            .about-image {
-                margin-bottom: 12px;
-                align-self: center;
-            }
-            .skills-grid, .project-grid, .cert-list {
-                gap: 16px;
-            }
-        }
-        @media (max-width: 768px) {
-            .navbar ul {
-                gap: 1.5vw;
-            }
-            .navbar li a {
-                padding: 6px 12px;
-                font-size: clamp(0.85rem, 2.5vw, 0.9rem);
-            }
-            .hero h1 {
-                font-size: clamp(1.8rem, 5vw, 2.5rem);
-            }
-            .hero .desc {
-                max-width: 90%;
-            }
-            .skills-grid, .project-grid {
-                grid-template-columns: 1fr;
-            }
-            .cert-list {
-                flex-direction: column;
-                align-items: center;
-            }
-            .cert-card {
-                max-width: 90%;
-            }
-        }
-        @media (max-width: 480px) {
-            .navbar {
-                flex-direction: column;
-                height: auto;
-                padding: 10px 3vw;
-            }
-            .navbar ul {
-                margin-top: 10px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            .hero-content {
-                padding: 40px 10px;
-            }
-            .hero-img {
-                width: 90px;
-                height: 90px;
-            }
-            .section-title {
-                font-size: clamp(1.5rem, 4vw, 1.7rem);
-            }
-            .skill-card, .project-card, .cert-card {
-                padding: 1.5rem 1rem;
-            }
-            .project-icon {
-                height: 100px;
-            }
-            .project-icon .material-icons {
-                font-size: 48px;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ala Venkata Soumya - Digital Marketing Portfolio</title>
+<meta name="description" content="Digital Marketing Executive - Meta Ads, Google Ads, Apple Search Ads, performance marketing and lead generation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#1A1A1A;background:#FDF6EC}
+h1,h2,h3,.disp{font-family:'Inter',system-ui,sans-serif;letter-spacing:-0.02em}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+::selection{background:#C2410C;color:#fff}
+.btn-dark{transition:transform .2s ease,opacity .2s ease}
+.btn-dark:hover{opacity:.85;transform:translateY(-2px)}
+.card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;transform-style:preserve-3d}
+.card:hover{transform:perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-6px);box-shadow:0 24px 48px -24px rgba(0,0,0,.18);border-color:#FF6B35}
+.icon3d{transition:transform .3s ease}
+.card:hover .icon3d{transform:translateZ(18px) scale(1.06)!important}
+.navlink{position:relative;transition:color .2s ease}
+.navlink:hover{color:#0b0b0c!important}
+.navlink::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:2px;background:#FF6B35;transition:width .25s ease}
+.navlink:hover::after{width:100%}
+.social:hover{border-color:#FF6B35!important;color:#C2410C!important}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.reveal .stagger>*{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.reveal.is-visible .stagger>*{opacity:1;transform:translateY(0)}
+.stagger>*:nth-child(1){transition-delay:.04s}.stagger>*:nth-child(2){transition-delay:.09s}.stagger>*:nth-child(3){transition-delay:.14s}.stagger>*:nth-child(4){transition-delay:.19s}
+.stagger>*:nth-child(5){transition-delay:.24s}.stagger>*:nth-child(6){transition-delay:.29s}.stagger>*:nth-child(7){transition-delay:.34s}.stagger>*:nth-child(8){transition-delay:.39s}
+.disp{font-variant-numeric:tabular-nums}
+.icon3d{background:linear-gradient(145deg,#FF6B35,#C2410C);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -8px 12px rgba(0,0,0,.22),0 12px 22px -10px rgba(255,107,53,.5);color:#fff}
+.marquee-track{display:flex;align-items:center;width:max-content}
+.marquee-fwd{animation:marquee-fwd 28s linear infinite}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee-fwd{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.filter-chip{transition:background .2s ease,color .2s ease,border-color .2s ease}
+.ribbon{display:inline-block;padding:10px 26px;background:var(--accent-text);color:#fff;font-weight:800;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 50%,100% 100%,14px 100%,0 50%)}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.spin-ring{animation:spin 20s linear infinite}
+.meter{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.meter-ring{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.meter-ring-inner{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.tag-ribbon{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--accent-text);padding:5px 14px 5px 10px;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,9px 50%)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes scrollCue{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(6px);opacity:1}}
+.chip-float{animation:floaty 5s ease-in-out infinite}
+.mobile-nav{display:none}
+.mobile-nav.open{display:flex}
+@media (max-width:860px){.nav-desktop{display:none!important}.nav-burger{display:inline-flex!important}}
+@media (max-width:760px){.hero-grid{flex-direction:column!important;text-align:center}.hero-copy{align-items:center!important}}
+@media (max-width:640px){.two-col{grid-template-columns:1fr!important}}
+@media (max-width:760px){#section-projects .proj-grid{grid-template-columns:1fr!important}}
+@media (max-width:560px){.skills-grid{grid-template-columns:repeat(2,1fr)!important}}
+</style>
 </head>
 <body>
-    <!-- Header/Navbar -->
-    <header>
-        <nav class="navbar">
-            <span class="logo">Soumya</span>
-            <ul style="padding-left: 0px;">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="./assests/Soumya_digital_markeitng.pdf" class="nav-link" target="_blank">Resume</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <!-- Hero -->
-    <section class="hero" id="home">
-        <div class="hero-content" data-aos="fade-up">
-            <img class="hero-img" src="./assests/profile.png" alt="Soumya profile">
-            <h1>Ala Venkata Soumya</h1>
-            <h2>Digital Marketing Specialist</h2>
-            <div class="desc">
-                Driving business growth with Meta Ads, WhatsApp, IVR, and SMS. Backed by hands-on technical skills and a passion for analytics, strategy, and creative problem solving.
+<div style="--accent:#FF6B35;--accent-text:#C2410C;max-width:100%;overflow-x:hidden">
+
+<div id="scroll-progress" aria-hidden="true" style="position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:60;transition:width .1s linear;width:0%"></div>
+
+<nav aria-label="Primary" style="position:sticky;top:14px;z-index:50;max-width:1200px;margin:0 auto;padding:0 20px">
+  <div style="background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #F0E0C8;border-radius:999px;box-shadow:0 16px 36px -20px rgba(11,11,12,.22);padding:12px 10px 12px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="#section-hero" style="font-weight:800;font-size:18px;letter-spacing:-0.02em;white-space:nowrap">Ala Venkata Soumya</a>
+    <div class="nav-desktop" style="display:flex;align-items:center;gap:28px">
+      <a href="#section-about" class="navlink" style="font-size:14px;font-weight:500;color:#6b6b70">About</a>
+<a href="#section-skills" class="navlink" style="font-size:14px;font-weight:500;color:#6b6b70">Skills</a>
+<a href="#section-experience" class="navlink" style="font-size:14px;font-weight:500;color:#6b6b70">Experience</a>
+<a href="#section-education" class="navlink" style="font-size:14px;font-weight:500;color:#6b6b70">Education</a>
+<a href="#section-projects" class="navlink" style="font-size:14px;font-weight:500;color:#6b6b70">Portfolio</a>
+<a href="#section-achievements" class="navlink" style="font-size:14px;font-weight:500;color:#6b6b70">Achievements</a>
+<a href="#section-certifications" class="navlink" style="font-size:14px;font-weight:500;color:#6b6b70">Certifications</a>
+      <a href="#section-contact" style="padding:10px 20px;background:#0b0b0c;color:#fff;border-radius:999px;font-weight:600;font-size:14px" class="btn-dark">Contact</a>
+    </div>
+    <button id="nav-burger" type="button" aria-label="Toggle navigation menu" class="nav-burger" style="display:none;background:none;border:1px solid #F0E0C8;border-radius:10px;cursor:pointer;padding:9px;align-items:center;justify-content:center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b0b0c" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-nav" class="mobile-nav" style="margin-top:10px;padding:18px 26px 24px;flex-direction:column;gap:18px;background:#fff;border:1px solid #F0E0C8;border-radius:24px;box-shadow:0 16px 36px -20px rgba(11,11,12,.22)">
+    <a href="#section-about" class="mobile-navlink" style="font-size:15px;font-weight:500;color:#333">About</a>
+<a href="#section-skills" class="mobile-navlink" style="font-size:15px;font-weight:500;color:#333">Skills</a>
+<a href="#section-experience" class="mobile-navlink" style="font-size:15px;font-weight:500;color:#333">Experience</a>
+<a href="#section-education" class="mobile-navlink" style="font-size:15px;font-weight:500;color:#333">Education</a>
+<a href="#section-projects" class="mobile-navlink" style="font-size:15px;font-weight:500;color:#333">Portfolio</a>
+<a href="#section-achievements" class="mobile-navlink" style="font-size:15px;font-weight:500;color:#333">Achievements</a>
+<a href="#section-certifications" class="mobile-navlink" style="font-size:15px;font-weight:500;color:#333">Certifications</a>
+    <a href="#section-contact" style="padding:12px 20px;background:#0b0b0c;color:#fff;border-radius:999px;font-weight:600;font-size:14px;text-align:center">Contact</a>
+  </div>
+</nav>
+
+<header id="section-hero" style="position:relative;overflow:hidden;max-width:100%;padding:0;background:#161210">
+  <div aria-hidden="true" style="position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,.28),transparent 70%);top:-220px;right:-200px"></div>
+  <div aria-hidden="true" style="position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,.14),transparent 70%);bottom:-200px;left:-140px"></div>
+  <svg class="spin-ring" aria-hidden="true" viewBox="0 0 400 400" style="position:absolute;top:-80px;right:6%;width:260px;height:260px;opacity:.4"><circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,107,53,.35)" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
+  <div class="hero-grid" style="position:relative;max-width:1180px;margin:0 auto;padding:108px 32px 0;display:flex;align-items:center;gap:60px;flex-wrap:wrap">
+    <div class="hero-copy" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;animation:fadeUp .8s ease both">
+      <span aria-hidden="true" style="display:block;width:56px;height:4px;background:#FF6B35;border-radius:2px;margin-bottom:18px"></span>
+      <p style="font-size:13px;font-weight:700;color:#FF6B35;margin:0 0 16px;letter-spacing:.12em;text-transform:uppercase">Digital Marketing Executive &middot; Andhra Pradesh, India</p>
+      <h1 style="font-size:clamp(34px,5vw,58px);line-height:1.04;margin:0 0 18px;font-weight:800;color:#fff">Ala Venkata<br><span style="color:#FF6B35">Soumya</span></h1>
+      <p style="font-size:16.5px;font-weight:500;color:rgba(255,255,255,.75);margin:0 0 30px;max-width:460px;line-height:1.6">An interactive digital marketer with a passion for turning ad spend into measurable growth.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="#section-projects" style="padding:14px 28px;background:#FF6B35;color:#161210;border-radius:999px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px">
+          View My Work
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a href="data:text/plain;charset=utf-8,ALA%20VENKATA%20SOUMYA%0ADIGITAL%20MARKETING%20EXECUTIVE%0AGajuwaka%2C%20Andhra%20Pradesh%2C%20India%20%7C%20venkatasoumyaala%40gmail.com%20%7C%209704574742%0Alinkedin.com/in/ala-venkata-soumya%0A%0APROFESSIONAL%20SUMMARY%0ADigital%20Marketing%20Executive%20with%202%2B%20years%20of%20hands-on%20experience%20in%20Meta%20Ads%2C%20Google%20Ads%2C%20Apple%20Search%20Ads%2C%20lead%20generation%2C%20WhatsApp%20marketing%2C%20and%20social%20media%20management.%20Experienced%20in%20managing%20paid%20campaigns%2C%20improving%20return%20on%20ad%20spend%2C%20reducing%20acquisition%20costs%2C%20and%20optimizing%20performance%20through%20data-driven%20strategies.%20Strong%20technical%20background%20in%20web%20development%20and%20analytics%20to%20support%20marketing%20automation%20and%20performance%20optimization.%0A%0AAREA%20OF%20EXPERTISE%0AMeta%20Ads%20Manager%20%7C%20Google%20Ads%20%26%20Apple%20Search%20Ads%20%7C%20Performance%20Analysis%20%26%20Reporting%0ASocial%20Media%20Content%20Strategy%20%7C%20SEO%20%28On-page%20%26%20Basic%20Technical%29%20%7C%20Audience%20Targeting%20%26%20Retargeting%0ALead%20Generation%20%7C%20WhatsApp%2C%20IVR%20%26%20Bulk%20SMS%20%7C%20Canva%20%26%20Basic%20WordPress%0A%0APROFESSIONAL%20EXPERIENCE%0ADigital%20Marketing%20Executive%20-%20GrowthByte.AI%20%2826%20Feb%202026%20-%20Present%29%2C%20Vijayawada%2C%20Andhra%20Pradesh%2C%20India%0A-%20Manage%20paid%20campaigns%20across%20Meta%20Ads%2C%20Google%20Ads%2C%20and%20Apple%20Search%20Ads%2C%20including%20strategy%2C%20setup%2C%20optimization%2C%20and%20reporting.%0A-%20Scaled%20Meta%20Ads%20daily%20spend%205x%20for%20an%20e-commerce%20client%2C%20achieving%205x-10x%20ROAS%20on%20peak%20days.%0A-%20Tested%20awareness%2C%20engagement%2C%20WhatsApp%20lead-generation%2C%20and%20purchase%20campaigns%3B%20refreshed%20creatives%20and%20improved%20link%20CTR%20from%20approximately%201%25%20to%202.5%25.%0A-%20Reduced%20Apple%20Search%20Ads%20cost%20per%20install%20by%2066%25%20%28%243.49%20to%20%241.19%29%20and%20doubled%20daily%20installs%20%28approximately%2032%20to%2064%29%20while%20lowering%20daily%20spend%20by%20around%2020%25.%0A-%20Tracked%20performance%20in%20Meta%20Ads%20Manager%2C%20Google%20Analytics%204%2C%20and%20Apple%20Search%20Ads%2C%20scaling%20winning%20campaigns%20and%20pausing%20underperformers.%0A%0AMarketing%20Associate%20-%20AIUN%20IT%20LABS%20%28Nov%202025%20-%20Dec%202025%29%0A-%20Managed%20social%20media%20platforms%20to%20improve%20brand%20visibility%20and%20audience%20engagement.%0A-%20Created%20reels%2C%20posts%2C%20and%20promotional%20creatives%20aligned%20with%20brand%20marketing%20goals.%0A-%20Assisted%20in%20planning%20and%20executing%20digital%20campaigns%20to%20increase%20online%20reach%20and%20awareness.%0A-%20Analyzed%20content%20performance%20and%20optimized%20posts%20for%20higher%20engagement%20rates.%0A%0ASoftware%20Engineer%20-%20INTEXMMEDIA%20PVT%20LTD%20%28Jan%202025%20-%20Aug%202025%29%0A-%20Developed%20backend%20modules%20using%20PHP%20and%20CodeIgniter%20following%20MVC%20architecture.%0A-%20Built%20optimized%20MySQL%20queries%20to%20handle%20large%20datasets%20efficiently.%0A-%20Improved%20system%20performance%20and%20stability%20through%20code%20optimization.%0A-%20Collaborated%20with%20cross-functional%20teams%20to%20enhance%20application%20scalability.%0A%0ADigital%20Marketing%20Executive%20-%20INTEXMMEDIA%20PVT%20LTD%20%28Nov%202023%20-%20Dec%202024%29%0A-%20Managed%20Meta%20Ads%20campaigns%20focused%20on%20lead%20generation%20with%20optimized%20cost%20per%20lead.%0A-%20Increased%20campaign%20ROI%20by%2020%25%20through%20audience%20targeting%2C%20creative%20optimization%2C%20and%20performance%20analysis.%0A-%20Executed%20WhatsApp%2C%20IVR%2C%20and%20Bulk%20SMS%20campaigns%20to%20improve%20lead%20follow-ups%20and%20conversions.%0A-%20Collaborated%20with%20design%20and%20tech%20teams%20for%20end-to-end%20campaign%20execution.%0A%0AKEY%20ACHIEVEMENTS%0A-%20Scaled%20e-commerce%20Meta%20Ads%20spend%205x%20while%20achieving%205x-10x%20ROAS%20on%20peak%20days.%0A-%20Reduced%20Apple%20Search%20Ads%20cost%20per%20install%20by%2066%25%20and%20doubled%20daily%20installs%20while%20reducing%20spend.%0A-%20Improved%20lead%20generation%20and%20customer%20retention%20through%20data-driven%2C%20multi-channel%20marketing%20campaigns.%0A-%20Increased%20campaign%20ROI%20by%2020%25%20through%20audience%20targeting%2C%20creative%20optimization%2C%20and%20performance%20analysis.%0A-%20Used%20WhatsApp%2C%20IVR%2C%20and%20Bulk%20SMS%20marketing%20to%20strengthen%20lead%20nurturing%20and%20follow-ups.%0A-%20Strengthened%20backend%20performance%20through%20PHP/CodeIgniter%20development%20and%20MySQL%20query%20optimization.%0A%0AEDUCATION%0ABachelor%20of%20Technology%20%28BTech%29%20in%20Computer%20Science%20-%20Dadi%20Institute%20of%20Engineering%20and%20Technology%20%28July%202019%20-%20May%202023%29%0AIntermediate%20%28MPC%29%20-%20Sri%20Chaitanya%20Junior%20College%20%28June%202017%20-%20March%202019%29%0ASSC%20-%20Ravindra%20Bharathi%20School%20%28May%202017%29%0A%0ACERTIFICATIONS%0AFacebook%20Marketing%20and%20Advertising%20-%20Simplilearn%20%28Jan%202026%29%0ASEO%20Certification%20-%20HubSpot%20Academy%20%28Oct%202025%29%0AGoogle%20Ads%20Search%20Certification%20-%20Google%20Skillshop%20%28Sep%202025%29%0AAWS%20Cloud%20Virtual%20Internship%20-%20EduSkills%20%28Mar%202021%29%0AAWS%20Cloud%20Foundation%20-%20AWS%20Academy%20%28Dec%202022%29%0A%0ATOOLS%20%26%20PLATFORMS%0AMeta%20Ads%20Manager%2C%20Google%20Ads%2C%20Apple%20Search%20Ads%2C%20Google%20Analytics%204%2C%20Canva%2C%20Hootsuite%2C%20Buffer%2C%20Ubersuggest%2C%20Surfer%20SEO%2C%20Jasper%2C%20WordPress%0A%0ATECHNICAL%20SKILLS%0APHP%2C%20CodeIgniter%2C%20MySQL%2C%20Backend%20Development%2C%20MVC%20Architecture%0A%0ALANGUAGES%0AEnglish%2C%20Telugu%2C%20Hindi" download="Ala_Venkata_Soumya_Resume.txt" style="padding:14px 28px;border:1.5px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+          Download CV
+        </a>
+      </div>
+    </div>
+    <div style="flex:0 0 auto;position:relative;animation:fadeUp 1s ease .15s both;padding:10px 26px 26px 10px">
+      <div aria-hidden="true" style="position:absolute;inset:26px 0 0 26px;background:#FF6B35;border-radius:16px;transform:rotate(6deg)"></div>
+      <div aria-hidden="true" style="position:absolute;inset:14px 12px 12px 14px;border:1.5px dashed rgba(255,255,255,.35);border-radius:16px;transform:rotate(-2deg)"></div>
+      <div style="position:relative;width:min(280px,58vw);background:#fff;border-radius:14px;padding:14px 14px 46px;box-shadow:0 30px 60px -20px rgba(0,0,0,.65);transform:rotate(-3deg)">
+        <div style="width:100%;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#FFEBDD">
+          <img src="data:image/png;base64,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" alt="Ala Venkata Soumya" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <p style="position:absolute;bottom:13px;left:0;right:0;margin:0;text-align:center;font-size:13px;font-weight:700;font-style:italic;color:#161210">Ala Venkata Soumya</p>
+      </div>
+      <div class="icon3d chip-float" aria-hidden="true" style="position:absolute;top:-6px;right:0;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>
+      </div>
+      <div class="icon3d chip-float" aria-hidden="true" style="position:absolute;bottom:22%;left:-8px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);animation-delay:-3.2s">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><path d="M8 11l3 3 5-6"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="stagger" style="position:relative;max-width:1180px;margin:56px auto 0;padding:26px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid rgba(255,255,255,.12)">
+    <div style="padding:0 20px;border-left:1px solid rgba(255,255,255,.12)">
+        <div class="disp" data-count data-id="h-years" data-value="2+" style="font-size:24px;font-weight:800;color:#fff">0</div>
+        <div style="font-size:10.5px;color:rgba(255,255,255,.6);margin-top:3px;letter-spacing:.04em;text-transform:uppercase">Years Experience</div>
+      </div>
+<div style="padding:0 20px;border-left:1px solid rgba(255,255,255,.12)">
+        <div class="disp" data-count data-id="h-roas" data-value="5-10x" style="font-size:24px;font-weight:800;color:#fff">0</div>
+        <div style="font-size:10.5px;color:rgba(255,255,255,.6);margin-top:3px;letter-spacing:.04em;text-transform:uppercase">Peak ROAS</div>
+      </div>
+<div style="padding:0 20px;border-left:1px solid rgba(255,255,255,.12)">
+        <div class="disp" data-count data-id="h-cpi" data-value="66%" style="font-size:24px;font-weight:800;color:#fff">0</div>
+        <div style="font-size:10.5px;color:rgba(255,255,255,.6);margin-top:3px;letter-spacing:.04em;text-transform:uppercase">Lower Cost / Install</div>
+      </div>
+<div style="padding:0 20px;border-left:1px solid rgba(255,255,255,.12)">
+        <div class="disp" data-count data-id="h-roi" data-value="20%" style="font-size:24px;font-weight:800;color:#fff">0</div>
+        <div style="font-size:10.5px;color:rgba(255,255,255,.6);margin-top:3px;letter-spacing:.04em;text-transform:uppercase">ROI Growth</div>
+      </div>
+  </div>
+  <a href="#section-about" aria-label="Scroll to About section" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;color:rgba(255,255,255,.7);margin:30px auto 36px;width:fit-content">
+    <span style="font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Scroll</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="animation:scrollCue 1.8s ease-in-out infinite"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+  <svg aria-hidden="true" viewBox="0 0 1440 70" preserveAspectRatio="none" style="position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px;display:block">
+    <path d="M0,36 C240,70 480,4 720,22 C960,40 1200,68 1440,30 L1440,70 L0,70 Z" fill="#FFEBDD"/>
+  </svg>
+</header>
+
+<div class="marquee-wrap" style="background:#FFEBDD;border-top:1px solid #F0E0C8;border-bottom:1px solid #F0E0C8;overflow:hidden;padding:16px 0">
+  <div class="marquee-track marquee-fwd">
+    <span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Meta Ads
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Google Ads
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Apple Search Ads
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Performance Marketing
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Lead Generation
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        SEO
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Marketing Automation
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Social Media Management
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+    <span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Meta Ads
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Google Ads
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Apple Search Ads
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Performance Marketing
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Lead Generation
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        SEO
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Marketing Automation
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
+        Social Media Management
+        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
+      </span>
+  </div>
+</div>
+
+<section id="section-about" class="reveal" style="max-width:1200px;margin:0 auto;padding:72px 32px;border-top:1px solid #F0E0C8">
+  <div class="two-col" style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center">
+    <div style="position:relative;display:flex;justify-content:center">
+      <div aria-hidden="true" style="position:absolute;top:8%;left:8%;right:8%;bottom:8%;border-radius:50%;background:#FBF1E0;z-index:0"></div>
+      <div style="position:relative;z-index:1;width:100%;max-width:300px;aspect-ratio:1/1;border-radius:20px;overflow:hidden;box-shadow:0 20px 44px -20px rgba(0,0,0,.28);background:#fff">
+        <img src="data:image/png;base64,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" alt="Ala Venkata Soumya" style="width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+      <div class="icon3d chip-float" aria-hidden="true" style="position:absolute;top:-10px;right:4%;z-index:2;width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19V13m6 6V9m6 10V5"/></svg>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <span class="ribbon">About Me</span>
+      </div>
+      <h2 style="font-size:clamp(26px,3vw,36px);margin:0 0 18px;line-height:1.15">Data-driven growth,<br/>from strategy to spend.</h2>
+      <p style="font-size:16px;line-height:1.75;color:#333;margin:0 0 16px">Digital Marketing Executive with <strong>2+ years</strong> of hands-on experience in Meta Ads, Google Ads, Apple Search Ads, lead generation, WhatsApp marketing and social media management.</p>
+      <p style="font-size:16px;line-height:1.75;color:#333;margin:0 0 26px">Experienced in managing paid campaigns, improving return on ad spend, reducing acquisition costs and optimizing performance through data-driven strategies.</p>
+      <div class="stagger" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="card" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0E0C8;border-radius:14px;padding:12px 14px">
+            <div class="icon3d" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19V13m6 6V9m6 10V5"/></svg>
             </div>
-        </div>
-    </section>
-    <!-- About -->
-    <section id="resume">
-        <div class="container">
-            <div class="about-grid" data-aos="fade-up">
-                <div class="about-image">
-                    <img src="./assests/about.png" alt="Digital Marketer" />
-                </div>
-                <div class="about-content">
-                    <h3>About Me</h3>
-                    <p>
-                        Results-driven professional blending marketing vision with strong technical expertise. Developed and managed end-to-end campaigns at IntexmMedia Pvt Ltd, boosting sales and customer acquisition. Passionate about leveraging data—analysis, optimization, and backend automation form my approach.
-                    </p>
-                    <ul>
-                        <li>Specializes in campaign strategy, messaging, and lead nurturing for optimal engagement.</li>
-                        <li>Backend developer: PHP, CodeIgniter, MySQL—build tools that scale and enable growth.</li>
-                        <li>Collaborates across teams to match business goals with digital marketing solutions.</li>
-                        <li>Eager learner: Always exploring new tools and industry trends for innovation.</li>
-                    </ul>
-                    <a href="./assests/Soumya_digital_markeitng.pdf" class="cta-link" target="_blank">Download Resume</a>
-                </div>
+            <span style="font-size:13.5px;font-weight:600;color:#333">Data-Driven</span>
+          </div>
+<div class="card" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0E0C8;border-radius:14px;padding:12px 14px">
+            <div class="icon3d" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
             </div>
-        </div>
-    </section>
-    <!-- Skills, Services, Expertise -->
-    <section>
-        <div class="container">
-            <div class="section-title" data-aos="fade-up">Core Skills & Expertise</div>
-            <div class="section-sub" data-aos="fade-up">Analytics, strategy, creative content & code—delivering digital growth across channels</div>
-            <div class="skills-grid">
-                <div class="skill-card" data-aos="fade-up">
-                    <h4>Digital Marketing Skills</h4>
-                    <ul>
-                        <li>Meta Ads (Facebook, Instagram)</li>
-                        <li>WhatsApp, SMS & IVR Campaigns</li>
-                        <li>Personalized messaging, funnel optimization</li>
-                        <li>Brand voice and content engagement</li>
-                    </ul>
-                </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
-                    <h4>Technical Skills</h4>
-                    <ul>
-                        <li>PHP, Python, CodeIgniter, HTML/CSS/JS</li>
-                        <li>MySQL, Linux, Bash</li>
-                        <li>REST APIs, MVC builds, backend dev</li>
-                    </ul>
-                </div>
-                <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
-                    <h4>Analytics & Tools</h4>
-                    <ul>
-                        <li>A/B Testing, Conversion Optimization</li>
-                        <li>Meta Ads Manager, Google Analytics</li>
-                        <li>Performance monitoring, audience insights</li>
-                    </ul>
-                </div>
+            <span style="font-size:13.5px;font-weight:600;color:#333">Detail-Oriented</span>
+          </div>
+<div class="card" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0E0C8;border-radius:14px;padding:12px 14px">
+            <div class="icon3d" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3 11c.6.5 1 1.2 1 2h4c0-.8.4-1.5 1-2a6 6 0 00-3-11z"/></svg>
             </div>
-        </div>
-    </section>
-    <!-- Projects / Experience -->
-    <section class="projects-section">
-        <div class="container">
-            <div class="section-title" data-aos="fade-up">Projects & Impact</div>
-            <div class="section-sub" data-aos="fade-up">Innovative solutions built for measurable growth</div>
-            <div class="project-grid">
-                <div class="project-card" data-aos="fade-up">
-                    <div class="project-icon"><span class="material-icons">campaign</span></div>
-                    <div class="project-body">
-                        <h5>Lead Gen Meta Ads</h5>
-                        <p>Executed high-ROI Facebook/Instagram campaigns for finance & local businesses, increasing qualified leads through A/B testing and creative automation.</p>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="project-icon"><span class="material-icons">chat</span></div>
-                    <div class="project-body">
-                        <h5>WhatsApp Prospect Engine</h5>
-                        <p>Developed bulk and smart messaging for lead nurturing, with automated flows & CRMs, boosting user retention metrics and streamlining support.</p>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="project-icon"><span class="material-icons">phone_in_talk</span></div>
-                    <div class="project-body">
-                        <h5>IVR Onboarding Suite</h5>
-                        <p>Custom IVR and SMS systems for onboarding, qualification and feedback—reduced churn; increased nurture-to-signup conversions.</p>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="project-icon"><span class="material-icons">dashboard</span></div>
-                    <div class="project-body">
-                        <h5>Automation & Analytics</h5>
-                        <p>PHP/MySQL dashboard development for campaign tracking, performance reporting and seamless marketing-to-sales handoff.</p>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="400">
-                    <div class="project-icon"><span class="material-icons">analytics</span></div>
-                    <div class="project-body">
-                        <h5>AB Testing & Optimization</h5>
-                        <p>Implemented creative and audience AB testing, improving click-through rates and conversions for multiple campaigns. Used Meta and Google Analytics for actionable insights and ongoing performance improvement.</p>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="500">
-                    <div class="project-icon"><span class="material-icons">article</span></div>
-                    <div class="project-body">
-                        <h5>Content Engagement Campaigns</h5>
-                        <p>Crafted audience-targeted ad copy and branded messaging for WhatsApp and SMS campaigns, boosting user engagement and maintaining consistent brand voice.</p>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="600">
-                    <div class="project-icon"><span class="material-icons">trending_up</span></div>
-                    <div class="project-body">
-                        <h5>Social Media Growth Strategy</h5>
-                        <p>Designed and implemented a social media strategy for brand awareness, increasing follower engagement by 40% through targeted content and ad campaigns.</p>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="700">
-                    <div class="project-icon"><span class="material-icons">code</span></div>
-                    <div class="project-body">
-                        <h5>Custom CRM Integration</h5>
-                        <p>Developed a custom CRM integration using PHP and REST APIs to streamline lead management and improve campaign tracking efficiency.</p>
-                    </div>
-                </div>
-                <div class="project-card" data-aos="fade-up" data-aos-delay="800">
-                    <div class="project-icon"><span class="material-icons">insights</span></div>
-                    <div class="project-body">
-                        <h5>Data-Driven Campaign Insights</h5>
-                        <p>Leveraged Google Analytics and custom dashboards to provide actionable insights, optimizing campaign performance and reducing cost-per-lead by 25%.</p>
-                    </div>
-                </div>
+            <span style="font-size:13.5px;font-weight:600;color:#333">Creative Thinker</span>
+          </div>
+<div class="card" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0E0C8;border-radius:14px;padding:12px 14px">
+            <div class="icon3d" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M13 2L3 14h7l-1 8 11-14h-7z"/></svg>
             </div>
-        </div>
-    </section>
-    <!-- Certifications -->
-    <section class="cert-section">
-        <div class="container">
-            <div class="section-title" data-aos="fade-up">Certifications</div>
-            <div class="cert-list">
-                <div class="cert-card" data-aos="fade-up">
-                    <h4>SEO Certification</h4>
-                    <div class="org">HubSpot Academy</div>
-                </div>
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="100">
-                    <h4>Google Ads Search</h4>
-                    <div class="org">Google Skillshop</div>
-                </div>
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="200">
-                    <h4>AWS Cloud Internship</h4>
-                    <div class="org">EduSkills</div>
-                </div>
-                <div class="cert-card" data-aos="fade-up" data-aos-delay="300">
-                    <h4>Cloud Foundation</h4>
-                    <div class="org">AWS Academy</div>
-                </div>
+            <span style="font-size:13.5px;font-weight:600;color:#333">Fast Learner</span>
+          </div>
+<div class="card" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0E0C8;border-radius:14px;padding:12px 14px">
+            <div class="icon3d" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
             </div>
+            <span style="font-size:13.5px;font-weight:600;color:#333">Team Player</span>
+          </div>
+<div class="card" style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0E0C8;border-radius:14px;padding:12px 14px">
+            <div class="icon3d" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6" fill="#fff"/></svg>
+            </div>
+            <span style="font-size:13.5px;font-weight:600;color:#333">Results Focused</span>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="section-process" class="reveal" style="max-width:1100px;margin:0 auto;padding:72px 32px;border-top:1px solid #F0E0C8">
+  <div style="text-align:center;max-width:640px;margin:0 auto 44px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
+      <span class="ribbon">How I Work</span>
+    </div>
+    <h2 style="font-size:clamp(26px,3vw,36px);margin:0">From audit to scale</h2>
+  </div>
+  <div style="position:relative;display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px 16px;max-width:860px;margin:0 auto">
+    <div aria-hidden="true" style="position:absolute;top:33px;left:60px;right:60px;height:2px;background-image:linear-gradient(to right,#F0E0C8 50%,transparent 0);background-size:16px 2px;background-repeat:repeat-x;z-index:0"></div>
+    <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1 1 160px;min-width:150px;text-align:center">
+        <div class="icon3d" style="width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #FDF6EC,inset 0 1px 1px rgba(255,255,255,.4),inset 0 -8px 12px rgba(0,0,0,.22),0 12px 22px -10px rgba(255,107,53,.5)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="20" y1="20" x2="15.2" y2="15.2"/></svg>
         </div>
-    </section>
-    <section class="testimonial-section">
-        <div class="container testimonial-card" data-aos="zoom-in">
-            <p>
-                "Soumya blends strategic campaign planning with technical development—expanding outreach and delivering measurable, actionable results every time."
-            </p>
+        <span style="font-size:11px;font-weight:700;color:var(--accent-text);letter-spacing:.08em">STEP 01</span>
+        <h3 style="font-size:16px;margin:0">Audit &amp; strategy</h3>
+        <p style="font-size:13px;line-height:1.55;color:#6b6b70;margin:0;max-width:170px">Find where spend is wasted and where there is room to scale.</p>
+      </div>
+<div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1 1 160px;min-width:150px;text-align:center">
+        <div class="icon3d" style="width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #FDF6EC,inset 0 1px 1px rgba(255,255,255,.4),inset 0 -8px 12px rgba(0,0,0,.22),0 12px 22px -10px rgba(255,107,53,.5)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 19V13m6 6V9m6 10V5"/></svg>
         </div>
-    </section>
-    <section class="contact-short" id="contact">
-        <div class="contact-icon">
-            <a href="mailto:venkatasoumyaala@gmail.com" target="_blank">
-                <span class="material-icons">email</span>
-                <span class="contact-label">Email Me</span>
-            </a>
+        <span style="font-size:11px;font-weight:700;color:var(--accent-text);letter-spacing:.08em">STEP 02</span>
+        <h3 style="font-size:16px;margin:0">Test &amp; optimize</h3>
+        <p style="font-size:13px;line-height:1.55;color:#6b6b70;margin:0;max-width:170px">Structured creative and audience tests across every ad platform.</p>
+      </div>
+<div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;flex:1 1 160px;min-width:150px;text-align:center">
+        <div class="icon3d" style="width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #FDF6EC,inset 0 1px 1px rgba(255,255,255,.4),inset 0 -8px 12px rgba(0,0,0,.22),0 12px 22px -10px rgba(255,107,53,.5)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><path d="M8 11l3 3 5-6"/></svg>
         </div>
-    </section>
-    <footer>
+        <span style="font-size:11px;font-weight:700;color:var(--accent-text);letter-spacing:.08em">STEP 03</span>
+        <h3 style="font-size:16px;margin:0">Scale &amp; report</h3>
+        <p style="font-size:13px;line-height:1.55;color:#6b6b70;margin:0;max-width:170px">Scale what works and report it in numbers stakeholders care about.</p>
+      </div>
+  </div>
+</section>
+
+<section id="section-skills" class="reveal" style="background:#FBF1E0;border-top:1px solid #F0E0C8;border-bottom:1px solid #F0E0C8">
+  <div style="max-width:1200px;margin:0 auto;padding:72px 32px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px">
+      <div style="max-width:480px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <span class="ribbon">Skills</span>
+        </div>
+        <h2 style="font-size:clamp(26px,3vw,36px);margin:0 0 10px">Core competencies</h2>
+        <p style="font-size:14.5px;color:#6b6b70;margin:0;line-height:1.6">The channels, tools and techniques I rely on to plan, launch and optimize campaigns end to end.</p>
+      </div>
+      <div style="display:flex;gap:28px;flex-shrink:0">
         <div>
-            &copy; Ala Venkata Soumya — Digital Marketing Specialist. Gajuwaka, Visakhapatnam
+          <div class="disp" style="font-size:28px;font-weight:800;color:var(--accent-text)">6</div>
+          <div style="font-size:10.5px;color:#6b6b70;margin-top:2px;letter-spacing:.04em;text-transform:uppercase">Core skills</div>
         </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script>
-        AOS.init({ duration: 1000, once: true, offset: 80 });
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', function(e) {
-                if (this.getAttribute('href').startsWith('#')) {
-                    e.preventDefault();
-                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                    const section = document.querySelector(this.getAttribute('href'));
-                    if (section) section.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-    </script>
+        <div>
+          <div class="disp" style="font-size:28px;font-weight:800;color:var(--accent-text)">5</div>
+          <div style="font-size:10.5px;color:#6b6b70;margin-top:2px;letter-spacing:.04em;text-transform:uppercase">Tools used</div>
+        </div>
+      </div>
+    </div>
+    <div class="stagger skills-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div class="card" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid #F0E0C8;border-top:3px solid var(--accent-text);border-radius:14px;padding:24px 14px 20px">
+          <span aria-hidden="true" style="position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;color:#D9C6A3">01</span>
+          <div class="icon3d" style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>
+          </div>
+          <h3 style="font-size:13.5px;margin:0;text-align:center;font-weight:600">Meta Ads</h3>
+        </div>
+<div class="card" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid #F0E0C8;border-top:3px solid var(--accent-text);border-radius:14px;padding:24px 14px 20px">
+          <span aria-hidden="true" style="position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;color:#D9C6A3">02</span>
+          <div class="icon3d" style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+          </div>
+          <h3 style="font-size:13.5px;margin:0;text-align:center;font-weight:600">Google Ads</h3>
+        </div>
+<div class="card" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid #F0E0C8;border-top:3px solid var(--accent-text);border-radius:14px;padding:24px 14px 20px">
+          <span aria-hidden="true" style="position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;color:#D9C6A3">03</span>
+          <div class="icon3d" style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2.2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          </div>
+          <h3 style="font-size:13.5px;margin:0;text-align:center;font-weight:600">Apple Ads</h3>
+        </div>
+<div class="card" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid #F0E0C8;border-top:3px solid var(--accent-text);border-radius:14px;padding:24px 14px 20px">
+          <span aria-hidden="true" style="position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;color:#D9C6A3">04</span>
+          <div class="icon3d" style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16l-6 8v6l-4 2v-8z"/></svg>
+          </div>
+          <h3 style="font-size:13.5px;margin:0;text-align:center;font-weight:600">Lead Generation</h3>
+        </div>
+<div class="card" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid #F0E0C8;border-top:3px solid var(--accent-text);border-radius:14px;padding:24px 14px 20px">
+          <span aria-hidden="true" style="position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;color:#D9C6A3">05</span>
+          <div class="icon3d" style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V13m6 6V9m6 10V5"/></svg>
+          </div>
+          <h3 style="font-size:13.5px;margin:0;text-align:center;font-weight:600">Performance Marketing</h3>
+        </div>
+<div class="card" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid #F0E0C8;border-top:3px solid var(--accent-text);border-radius:14px;padding:24px 14px 20px">
+          <span aria-hidden="true" style="position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:700;color:#D9C6A3">06</span>
+          <div class="icon3d" style="width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a7.5 7.5 0 01-7.5 7.5H12l-5 3 1-4.5A7.5 7.5 0 1121 11.5z"/></svg>
+          </div>
+          <h3 style="font-size:13.5px;margin:0;text-align:center;font-weight:600">Social Media Management</h3>
+        </div>
+    </div>
+    <div style="margin-top:44px;padding-top:32px;border-top:1px dashed #F0E0C8;text-align:center">
+      <p style="font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b6b70;margin:0 0 18px">Tools &amp; platforms</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:640px;margin:0 auto">
+        <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#333;background:#fff;border:1px solid #F0E0C8;padding:9px 18px;border-radius:999px;white-space:nowrap">
+            <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--accent-text)"></span>
+            Meta Ads Manager
+          </span>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#333;background:#fff;border:1px solid #F0E0C8;padding:9px 18px;border-radius:999px;white-space:nowrap">
+            <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--accent-text)"></span>
+            Google Ads
+          </span>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#333;background:#fff;border:1px solid #F0E0C8;padding:9px 18px;border-radius:999px;white-space:nowrap">
+            <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--accent-text)"></span>
+            Apple Search Ads
+          </span>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#333;background:#fff;border:1px solid #F0E0C8;padding:9px 18px;border-radius:999px;white-space:nowrap">
+            <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--accent-text)"></span>
+            Google Analytics 4
+          </span>
+<span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#333;background:#fff;border:1px solid #F0E0C8;padding:9px 18px;border-radius:999px;white-space:nowrap">
+            <span aria-hidden="true" style="width:6px;height:6px;border-radius:50%;background:var(--accent-text)"></span>
+            Canva
+          </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,#C2410C,#8a2609);padding:46px 32px;text-align:center">
+  <p style="color:#fff;font-weight:800;font-size:clamp(17px,2.4vw,24px);letter-spacing:.02em;margin:0 0 8px;text-transform:uppercase">Performance marketing is my great passion.</p>
+  <p style="color:rgba(255,255,255,.9);font-size:14.5px;margin:0;max-width:560px;margin:0 auto">When a campaign's numbers start moving in the right direction, that is the part of the job I enjoy most.</p>
+</section>
+
+<section id="section-experience" class="reveal" style="max-width:1000px;margin:0 auto;padding:72px 32px">
+  <div style="text-align:center;max-width:640px;margin:0 auto 48px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
+      <span class="ribbon">Experience</span>
+    </div>
+    <h2 style="font-size:clamp(26px,3vw,36px);margin:0">Where I have grown campaigns</h2>
+  </div>
+  <div class="stagger" style="position:relative;padding-left:52px;border-left:2px solid #F0E0C8;display:flex;flex-direction:column;gap:40px">
+    <div style="position:relative">
+        <div class="icon3d" style="position:absolute;left:-70px;top:-6px;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 0 0 4px #fff,inset 0 1px 1px rgba(255,255,255,.4),inset 0 -8px 12px rgba(0,0,0,.22),0 12px 22px -10px rgba(255,107,53,.5)">G</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px">
+          <h3 style="font-size:19px;margin:0">Digital Marketing Executive</h3>
+          <span class="tag-ribbon">Feb 2026 - Present</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:14.5px;color:#6b6b70;font-weight:500">GrowthByte.AI &middot; Vijayawada, Andhra Pradesh</p>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px">
+          <li style="font-size:14.5px;line-height:1.6;color:#333">Manage paid campaigns across Meta Ads, Google Ads and Apple Search Ads: strategy, setup, optimization and reporting.</li><li style="font-size:14.5px;line-height:1.6;color:#333">Scaled Meta Ads daily spend 5x for an e-commerce client, achieving 5x-10x ROAS on peak days.</li><li style="font-size:14.5px;line-height:1.6;color:#333">Reduced Apple Search Ads cost per install by 66% ($3.49 to $1.19) while doubling daily installs and lowering spend ~20%.</li>
+        </ul>
+      </div>
+<div style="position:relative">
+        <div class="icon3d" style="position:absolute;left:-70px;top:-6px;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 0 0 4px #fff,inset 0 1px 1px rgba(255,255,255,.4),inset 0 -8px 12px rgba(0,0,0,.22),0 12px 22px -10px rgba(255,107,53,.5)">A</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px">
+          <h3 style="font-size:19px;margin:0">Marketing Associate</h3>
+          <span class="tag-ribbon">Nov 2025 - Dec 2025</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:14.5px;color:#6b6b70;font-weight:500">AIUN IT LABS</p>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px">
+          <li style="font-size:14.5px;line-height:1.6;color:#333">Managed social media platforms to grow brand visibility and audience engagement.</li><li style="font-size:14.5px;line-height:1.6;color:#333">Created reels, posts and promotional creatives aligned with brand marketing goals.</li><li style="font-size:14.5px;line-height:1.6;color:#333">Analyzed content performance and optimized posts for higher engagement rates.</li>
+        </ul>
+      </div>
+<div style="position:relative">
+        <div class="icon3d" style="position:absolute;left:-70px;top:-6px;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;box-shadow:0 0 0 4px #fff,inset 0 1px 1px rgba(255,255,255,.4),inset 0 -8px 12px rgba(0,0,0,.22),0 12px 22px -10px rgba(255,107,53,.5)">I</div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px">
+          <h3 style="font-size:19px;margin:0">Digital Marketing Executive</h3>
+          <span class="tag-ribbon">Nov 2023 - Dec 2024</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:14.5px;color:#6b6b70;font-weight:500">INTEXMMEDIA PVT LTD</p>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px">
+          <li style="font-size:14.5px;line-height:1.6;color:#333">Managed Meta Ads lead-generation campaigns, increasing campaign ROI by 20% through targeting and creative optimization.</li><li style="font-size:14.5px;line-height:1.6;color:#333">Executed WhatsApp, IVR and Bulk SMS campaigns to improve lead follow-ups and conversions.</li>
+        </ul>
+      </div>
+  </div>
+</section>
+
+<section style="background:linear-gradient(135deg,#C2410C,#8a2609);padding:56px 32px">
+  <div class="stagger" style="max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center">
+    <div>
+        <div class="disp" data-count data-id="b-years" data-value="2+" style="font-size:clamp(34px,5vw,46px);font-weight:800;color:#fff">0</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.85);margin-top:6px;letter-spacing:.04em;text-transform:uppercase">Years of experience</div>
+      </div>
+<div>
+        <div class="disp" data-count data-id="b-orders" data-value="100+" style="font-size:clamp(34px,5vw,46px);font-weight:800;color:#fff">0</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.85);margin-top:6px;letter-spacing:.04em;text-transform:uppercase">Website orders in 1 month</div>
+      </div>
+<div>
+        <div class="disp" data-count data-id="b-impr" data-value="7M+" style="font-size:clamp(34px,5vw,46px);font-weight:800;color:#fff">0</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.85);margin-top:6px;letter-spacing:.04em;text-transform:uppercase">Ad impressions managed</div>
+      </div>
+  </div>
+</section>
+
+<section id="section-education" class="reveal" style="max-width:900px;margin:0 auto;padding:72px 32px">
+  <div style="text-align:center;max-width:640px;margin:0 auto 48px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
+      <span class="ribbon">Education</span>
+    </div>
+    <h2 style="font-size:clamp(26px,3vw,36px);margin:0">The roots of the work</h2>
+  </div>
+  <div class="stagger" style="position:relative;padding-left:52px;border-left:2px solid #F0E0C8;display:flex;flex-direction:column;gap:34px">
+    <div style="position:relative">
+        <div style="position:absolute;left:-70px;top:-6px;width:38px;height:38px;border-radius:11px;background:#FBF1E0;border:1px solid #F0E0C8;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px">
+          <h3 style="font-size:17px;margin:0">Bachelor of Technology, Computer Science</h3>
+          <span class="tag-ribbon">2019 - 2023</span>
+        </div>
+        <p style="margin:0;font-size:14.5px;color:#6b6b70;font-weight:500">Dadi Institute of Engineering and Technology</p>
+      </div>
+<div style="position:relative">
+        <div style="position:absolute;left:-70px;top:-6px;width:38px;height:38px;border-radius:11px;background:#FBF1E0;border:1px solid #F0E0C8;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px">
+          <h3 style="font-size:17px;margin:0">Intermediate (MPC)</h3>
+          <span class="tag-ribbon">2017 - 2019</span>
+        </div>
+        <p style="margin:0;font-size:14.5px;color:#6b6b70;font-weight:500">Sri Chaitanya Junior College</p>
+      </div>
+<div style="position:relative">
+        <div style="position:absolute;left:-70px;top:-6px;width:38px;height:38px;border-radius:11px;background:#FBF1E0;border:1px solid #F0E0C8;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px">
+          <h3 style="font-size:17px;margin:0">Secondary School Certificate (SSC)</h3>
+          <span class="tag-ribbon">2017</span>
+        </div>
+        <p style="margin:0;font-size:14.5px;color:#6b6b70;font-weight:500">Ravindra Bharathi School</p>
+      </div>
+  </div>
+</section>
+
+<section id="section-projects" class="reveal" style="background:#FBF1E0;border-top:1px solid #F0E0C8;border-bottom:1px solid #F0E0C8">
+  <div style="max-width:1200px;margin:0 auto;padding:72px 32px">
+    <div style="text-align:center;max-width:640px;margin:0 auto 44px">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
+        <span class="ribbon">Portfolio</span>
+      </div>
+      <h2 style="font-size:clamp(26px,3vw,36px);margin:0 0 12px">Selected client work</h2>
+      <p style="font-size:14.5px;color:#6b6b70;margin:0">Filter by channel to see related campaigns.</p>
+    </div>
+    <div id="project-filters" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:32px">
+      <button type="button" class="filter-chip" data-filter="All" style="padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;background:#0b0b0c;color:#fff;border:1px solid #0b0b0c">All</button>
+<button type="button" class="filter-chip" data-filter="Meta Ads" style="padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;background:#fff;color:#333;border:1px solid #F0E0C8">Meta Ads</button>
+<button type="button" class="filter-chip" data-filter="Apple Search Ads" style="padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;background:#fff;color:#333;border:1px solid #F0E0C8">Apple Search Ads</button>
+<button type="button" class="filter-chip" data-filter="Lead Generation" style="padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;background:#fff;color:#333;border:1px solid #F0E0C8">Lead Generation</button>
+    </div>
+    <div id="project-grid" class="stagger proj-grid" style="display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:20px">
+      <div class="card proj-card" data-tag="Meta Ads" style="background:#fff;border:1px solid #F0E0C8;border-radius:18px;padding:32px 24px 28px;display:flex;flex-direction:column;height:100%">
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:10px">Hospitality / Wellness</span>
+          <h3 style="margin:0 0 8px;font-size:19px">Ayurvan Resort</h3>
+          <p style="font-size:13.5px;color:#6b6b70;margin:0 0 14px">Meta Ads &middot; Retargeting</p>
+          <p style="font-size:14px;line-height:1.65;color:#333;margin:0">Paid social strategy for an Ayurvedic wellness resort: audience research, creative testing and retargeting funnels built to drive direct bookings and enquiries.</p>
+        </div>
+<div class="card proj-card" data-tag="Meta Ads" style="background:#fff;border:1px solid #F0E0C8;border-radius:18px;padding:32px 24px 28px;display:flex;flex-direction:column;height:100%">
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:10px">E-commerce / Devotional Products</span>
+          <h3 style="margin:0 0 8px;font-size:19px">Silpa</h3>
+          <p style="font-size:13.5px;color:#6b6b70;margin:0 0 14px">Meta Ads &middot; WhatsApp Conversations</p>
+          <p style="font-size:14px;line-height:1.65;color:#333;margin:0">Meta Ads and WhatsApp campaigns for Silpa, testing awareness, engagement and purchase campaigns and refreshing creatives to lift link CTR nearly 3x. The brand crossed 100+ website orders in a single month. Tracked totals: Rs 2.1L+ ad spend, 7M+ impressions, 64K+ link clicks and 8,100+ WhatsApp conversations.</p>
+        </div>
+<div class="card proj-card" data-tag="Lead Generation" style="background:#fff;border:1px solid #F0E0C8;border-radius:18px;padding:32px 24px 28px;display:flex;flex-direction:column;height:100%">
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:10px">FinTech / SaaS</span>
+          <h3 style="margin:0 0 8px;font-size:19px">LendFoundry</h3>
+          <p style="font-size:13.5px;color:#6b6b70;margin:0 0 14px">Lead Generation &middot; CPL Optimization</p>
+          <p style="font-size:14px;line-height:1.65;color:#333;margin:0">Lead-generation campaigns for a lending-technology platform, with conversion tracking and ongoing cost-per-lead optimization.</p>
+        </div>
+<div class="card proj-card" data-tag="Apple Search Ads" style="background:#fff;border:1px solid #F0E0C8;border-radius:18px;padding:32px 24px 28px;display:flex;flex-direction:column;height:100%">
+          <span style="font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin-bottom:10px">FinTech / Mobile App</span>
+          <h3 style="margin:0 0 8px;font-size:19px">ChequPi</h3>
+          <p style="font-size:13.5px;color:#6b6b70;margin:0 0 14px">Apple Search Ads &middot; Install Campaigns</p>
+          <p style="font-size:14px;line-height:1.65;color:#333;margin:0">Apple Search Ads install campaigns for the ChequPi app, with continuous bid and creative optimization that cut cost per install by 66% ($3.49 to $1.19) while doubling daily installs. Tracked totals: 9,900+ installs delivered on $20K+ of managed spend.</p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="section-achievements" class="reveal" style="max-width:1200px;margin:0 auto;padding:72px 32px">
+  <div style="text-align:center;max-width:640px;margin:0 auto 44px">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
+      <span class="ribbon">Achievements</span>
+    </div>
+    <h2 style="font-size:clamp(26px,3vw,36px);margin:0">Results that moved the needle</h2>
+  </div>
+  <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px;margin-bottom:40px;max-width:620px;margin-left:auto;margin-right:auto">
+    <div class="meter">
+        <div class="meter-ring" style="background:conic-gradient(var(--accent-text) 0% 66%,#F0E0C8 66% 100%)">
+          <div class="meter-ring-inner">
+            <span class="disp" style="font-size:19px;font-weight:800;color:var(--accent-text)">66%</span>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#333;font-weight:600;margin:0;max-width:150px;line-height:1.4">Lower cost per install (Apple Search Ads)</p>
+      </div>
+<div class="meter">
+        <div class="meter-ring" style="background:conic-gradient(var(--accent-text) 0% 20%,#F0E0C8 20% 100%)">
+          <div class="meter-ring-inner">
+            <span class="disp" style="font-size:19px;font-weight:800;color:var(--accent-text)">20%</span>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#333;font-weight:600;margin:0;max-width:150px;line-height:1.4">Higher campaign ROI</p>
+      </div>
+<div class="meter">
+        <div class="meter-ring" style="background:conic-gradient(var(--accent-text) 0% 100%,#F0E0C8 100% 100%)">
+          <div class="meter-ring-inner">
+            <span class="disp" style="font-size:19px;font-weight:800;color:var(--accent-text)">2x</span>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#333;font-weight:600;margin:0;max-width:150px;line-height:1.4">Daily app installs, doubled</p>
+      </div>
+  </div>
+  <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:44px">
+    <div class="card" style="background:#fff;border:1px solid #F0E0C8;border-top:3px solid var(--accent);border-radius:18px;padding:28px 22px;text-align:center">
+        <div class="disp" data-count data-id="a-roas" data-value="5-10x" style="font-size:30px;font-weight:700;color:var(--accent-text)">0</div>
+        <div style="font-size:13px;color:#6b6b70;margin-top:6px;line-height:1.4">Peak-day ROAS</div>
+      </div>
+<div class="card" style="background:#fff;border:1px solid #F0E0C8;border-top:3px solid var(--accent);border-radius:18px;padding:28px 22px;text-align:center">
+        <div class="disp" data-count data-id="a-ctr" data-value="2.5x" style="font-size:30px;font-weight:700;color:var(--accent-text)">0</div>
+        <div style="font-size:13px;color:#6b6b70;margin-top:6px;line-height:1.4">Link CTR improvement</div>
+      </div>
+  </div>
+  <div class="card" style="background:#fff;border:1px solid #F0E0C8;border-radius:18px;padding:30px 28px;margin-bottom:44px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px">
+      <h3 style="font-size:12.5px;margin:0;color:#6b6b70;font-weight:600;text-transform:uppercase;letter-spacing:.05em">Where the numbers moved</h3>
+      <div style="display:flex;align-items:center;gap:18px">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#6b6b70"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#FF6B35;display:inline-block;box-shadow:0 0 0 2px #fff"></span>Before</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#6b6b70"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#C2410C;display:inline-block;box-shadow:0 0 0 2px #fff"></span>After</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:46px">
+      <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:10px;flex-wrap:wrap">
+            <span style="font-size:14px;font-weight:600;color:#333">Apple Search Ads &middot; Cost per install (ChequPi)</span>
+            <span style="font-size:12.5px;font-weight:700;color:var(--accent-text);background:rgba(255,107,53,.1);padding:4px 10px;border-radius:999px;white-space:nowrap">&darr; 66% lower</span>
+          </div>
+          <div style="position:relative;height:2px;background:#F0E0C8;border-radius:2px;margin:0 10px">
+            <span aria-hidden="true" style="position:absolute;top:50%;left:87%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#FF6B35;box-shadow:0 0 0 3px #fff,0 1px 3px rgba(0,0,0,.2)"></span>
+            <span aria-hidden="true" style="position:absolute;top:50%;left:30%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#C2410C;box-shadow:0 0 0 3px #fff,0 1px 3px rgba(0,0,0,.25)"></span>
+            <span style="position:absolute;top:16px;left:87%;transform:translateX(-50%);font-size:12px;font-weight:600;color:#6b6b70;white-space:nowrap">$3.49</span>
+            <span style="position:absolute;top:16px;left:30%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#0b0b0c;white-space:nowrap">$1.19</span>
+          </div>
+        </div>
+<div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;gap:10px;flex-wrap:wrap">
+            <span style="font-size:14px;font-weight:600;color:#333">Meta Ads &middot; Link CTR (Silpa)</span>
+            <span style="font-size:12.5px;font-weight:700;color:var(--accent-text);background:rgba(255,107,53,.1);padding:4px 10px;border-radius:999px;white-space:nowrap">&uarr; 2.8x higher</span>
+          </div>
+          <div style="position:relative;height:2px;background:#F0E0C8;border-radius:2px;margin:0 10px">
+            <span aria-hidden="true" style="position:absolute;top:50%;left:31%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#FF6B35;box-shadow:0 0 0 3px #fff,0 1px 3px rgba(0,0,0,.2)"></span>
+            <span aria-hidden="true" style="position:absolute;top:50%;left:86%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#C2410C;box-shadow:0 0 0 3px #fff,0 1px 3px rgba(0,0,0,.25)"></span>
+            <span style="position:absolute;top:16px;left:31%;transform:translateX(-50%);font-size:12px;font-weight:600;color:#6b6b70;white-space:nowrap">0.7%</span>
+            <span style="position:absolute;top:16px;left:86%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#0b0b0c;white-space:nowrap">1.9%</span>
+          </div>
+        </div>
+    </div>
+    <p style="font-size:12px;color:#6b6b70;margin:30px 0 0">Comparing the first and last two weeks of each managed campaign.</p>
+  </div>
+  <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start">
+    <div>
+      <h3 style="margin:0 0 16px;color:#6b6b70;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12.5px">Key achievements</h3>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px">
+        <li style="font-size:15px;line-height:1.65;color:#333">Scaled e-commerce Meta Ads spend 5x while achieving 5x-10x ROAS on peak days.</li>
+<li style="font-size:15px;line-height:1.65;color:#333">Reduced Apple Search Ads cost per install by 66% and doubled daily installs while reducing spend.</li>
+<li style="font-size:15px;line-height:1.65;color:#333">Increased campaign ROI by 20% through audience targeting, creative optimization and performance analysis.</li>
+<li style="font-size:15px;line-height:1.65;color:#333">Improved lead generation and customer retention through data-driven, multi-channel marketing.</li>
+<li style="font-size:15px;line-height:1.65;color:#333">Used WhatsApp, IVR and Bulk SMS marketing to strengthen lead nurturing and follow-ups.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin:0 0 16px;color:#6b6b70;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12.5px">Tracked campaign totals</h3>
+      <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px">
+        <div style="border:1px solid #F0E0C8;border-radius:14px;padding:18px">
+            <div class="disp" data-count data-id="t-installs" data-value="9,900+" style="font-size:22px;font-weight:700">0</div>
+            <div style="font-size:12px;color:#6b6b70;margin-top:4px">App installs driven</div>
+          </div>
+<div style="border:1px solid #F0E0C8;border-radius:14px;padding:18px">
+            <div class="disp" data-count data-id="t-impr" data-value="7M+" style="font-size:22px;font-weight:700">0</div>
+            <div style="font-size:12px;color:#6b6b70;margin-top:4px">Ad impressions managed</div>
+          </div>
+<div style="border:1px solid #F0E0C8;border-radius:14px;padding:18px">
+            <div class="disp" data-count data-id="t-clicks" data-value="64K+" style="font-size:22px;font-weight:700">0</div>
+            <div style="font-size:12px;color:#6b6b70;margin-top:4px">Link clicks generated</div>
+          </div>
+<div style="border:1px solid #F0E0C8;border-radius:14px;padding:18px">
+            <div class="disp" data-count data-id="t-leads" data-value="8,100+" style="font-size:22px;font-weight:700">0</div>
+            <div style="font-size:12px;color:#6b6b70;margin-top:4px">WhatsApp conversations</div>
+          </div>
+<div style="border:1px solid #F0E0C8;border-radius:14px;padding:18px">
+            <div class="disp" data-count data-id="t-orders" data-value="100+" style="font-size:22px;font-weight:700">0</div>
+            <div style="font-size:12px;color:#6b6b70;margin-top:4px">Website orders in 1 month</div>
+          </div>
+      </div>
+      <p style="font-size:12px;color:#6b6b70;margin:14px 0 0">Figures reflect tracked performance across managed ad accounts.</p>
+    </div>
+  </div>
+</section>
+
+<section style="border-top:1px solid #F0E0C8;padding:40px 32px">
+  <div style="max-width:1000px;margin:0 auto;text-align:center">
+    <p style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b6b70;margin:0 0 22px">Platforms &amp; tools I work with daily</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:28px 40px">
+      <span style="font-size:15px;font-weight:700;color:#6b6b70;letter-spacing:.01em">Meta Ads Manager</span>
+<span style="font-size:15px;font-weight:700;color:#6b6b70;letter-spacing:.01em">Google Ads</span>
+<span style="font-size:15px;font-weight:700;color:#6b6b70;letter-spacing:.01em">Apple Search Ads</span>
+<span style="font-size:15px;font-weight:700;color:#6b6b70;letter-spacing:.01em">Google Analytics 4</span>
+<span style="font-size:15px;font-weight:700;color:#6b6b70;letter-spacing:.01em">Canva</span>
+    </div>
+  </div>
+</section>
+
+<section id="section-certifications" class="reveal" style="background:#FBF1E0;border-top:1px solid #F0E0C8;border-bottom:1px solid #F0E0C8">
+  <div style="max-width:1200px;margin:0 auto;padding:72px 32px">
+    <div style="text-align:center;max-width:640px;margin:0 auto 44px">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px">
+        <span class="ribbon">Certifications</span>
+      </div>
+      <h2 style="font-size:clamp(26px,3vw,36px);margin:0">Continuous learning</h2>
+    </div>
+    <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px">
+      <div class="card" style="background:#fff;border:1px solid #F0E0C8;border-radius:16px;overflow:hidden">
+          <div style="background:linear-gradient(135deg,#FF6B35,#C2410C);padding:30px 22px;display:flex;align-items:center;justify-content:center">
+            <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.5L17.5 20 12 17l-5.5 3 1-6.5L3 9l6-1z"/></svg>
+            </div>
+          </div>
+          <div style="padding:20px 22px 24px">
+            <h3 style="font-size:16px;margin:0 0 4px">Facebook Marketing and Advertising</h3>
+            <p style="font-size:13.5px;color:#6b6b70;margin:0">Simplilearn &middot; Jan 2026</p>
+          </div>
+        </div>
+<div class="card" style="background:#fff;border:1px solid #F0E0C8;border-radius:16px;overflow:hidden">
+          <div style="background:linear-gradient(135deg,#FF6B35,#C2410C);padding:30px 22px;display:flex;align-items:center;justify-content:center">
+            <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.5L17.5 20 12 17l-5.5 3 1-6.5L3 9l6-1z"/></svg>
+            </div>
+          </div>
+          <div style="padding:20px 22px 24px">
+            <h3 style="font-size:16px;margin:0 0 4px">SEO Certification</h3>
+            <p style="font-size:13.5px;color:#6b6b70;margin:0">HubSpot Academy &middot; Oct 2025</p>
+          </div>
+        </div>
+<div class="card" style="background:#fff;border:1px solid #F0E0C8;border-radius:16px;overflow:hidden">
+          <div style="background:linear-gradient(135deg,#FF6B35,#C2410C);padding:30px 22px;display:flex;align-items:center;justify-content:center">
+            <div style="width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.5L17.5 20 12 17l-5.5 3 1-6.5L3 9l6-1z"/></svg>
+            </div>
+          </div>
+          <div style="padding:20px 22px 24px">
+            <h3 style="font-size:16px;margin:0 0 4px">Google Ads Search Certification</h3>
+            <p style="font-size:13.5px;color:#6b6b70;margin:0">Google Skillshop &middot; Sep 2025</p>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="section-contact" class="reveal" style="max-width:1100px;margin:0 auto;padding:80px 32px 96px">
+  <div class="two-col" style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <span class="ribbon">Contact</span>
+      </div>
+      <h2 style="font-size:clamp(26px,3vw,36px);margin:0 0 18px">Let's grow your next campaign.</h2>
+      <p style="font-size:15.5px;line-height:1.7;color:#5a5a5f;margin:0 0 30px;max-width:420px">Open to digital marketing, performance marketing and growth roles. Reach out directly or send a message.</p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <a href="mailto:venkatasoumyaala@gmail.com" class="social" style="display:flex;align-items:center;gap:12px;border:1px solid #F0E0C8;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#333">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>
+          venkatasoumyaala@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/ala-venkata-soumya/" target="_blank" rel="noopener" class="social" style="display:flex;align-items:center;gap:12px;border:1px solid #F0E0C8;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#333">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><circle cx="8" cy="8" r="0.6" fill="currentColor"/><path d="M12 16v-5m0 0c0-1.5 3-2 3 0.4V16"/></svg>
+          linkedin.com/in/ala-venkata-soumya
+        </a>
+        <div class="social" style="display:flex;align-items:center;gap:12px;border:1px solid #F0E0C8;border-radius:12px;padding:14px 16px;font-size:14.5px;color:#333">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Gajuwaka, Andhra Pradesh, India
+        </div>
+      </div>
+    </div>
+    <div>
+      <div id="contact-thanks" style="display:none;background:#FBF1E0;border:1px solid #F0E0C8;border-radius:18px;padding:40px 30px;text-align:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,107,53,.12);display:flex;align-items:center;justify-content:center;margin:0 auto 18px">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <h3 style="margin:0 0 8px;font-size:18px">Thanks for reaching out!</h3>
+        <p style="margin:0;font-size:14.5px;color:#6b6b70;line-height:1.6">I've noted your message. For a faster reply, feel free to also email me directly at venkatasoumyaala@gmail.com.</p>
+      </div>
+      <form id="contact-form" style="display:flex;flex-direction:column;gap:16px;background:#FBF1E0;border:1px solid #F0E0C8;border-radius:18px;padding:30px">
+        <div>
+          <label for="cf-name" style="display:block;font-size:12.5px;font-weight:600;color:#6b6b70;margin-bottom:6px">Name</label>
+          <input id="cf-name" type="text" required placeholder="Your full name" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #ddd9d4;font-size:14.5px;font-family:inherit"/>
+        </div>
+        <div>
+          <label for="cf-email" style="display:block;font-size:12.5px;font-weight:600;color:#6b6b70;margin-bottom:6px">Email</label>
+          <input id="cf-email" type="email" required placeholder="you@company.com" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #ddd9d4;font-size:14.5px;font-family:inherit"/>
+        </div>
+        <div>
+          <label for="cf-msg" style="display:block;font-size:12.5px;font-weight:600;color:#6b6b70;margin-bottom:6px">Message</label>
+          <textarea id="cf-msg" required rows="4" placeholder="Tell me about your project or role" style="width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid #ddd9d4;font-size:14.5px;font-family:inherit;resize:vertical"></textarea>
+        </div>
+        <button type="submit" class="btn-dark" style="background:#0b0b0c;color:#fff;border:none;border-radius:999px;padding:14px 20px;font-weight:600;font-size:14.5px;cursor:pointer">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section style="background:#FFEBDD;position:relative;overflow:hidden;padding:88px 32px 56px;border-top:1px solid #F0E0C8">
+  <div aria-hidden="true" style="position:absolute;top:-120px;right:-100px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,53,.25),transparent 70%)"></div>
+  <div style="position:relative;max-width:1000px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-end;margin-bottom:48px">
+      <div style="max-width:560px">
+        <p style="color:var(--accent-text);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 14px">Let's connect</p>
+        <h2 style="font-size:clamp(28px,4.4vw,46px);line-height:1.15;color:#1A1A1A;margin:0;font-weight:800">Let's build something<br/>meaningful together.</h2>
+      </div>
+      <a href="mailto:venkatasoumyaala@gmail.com" style="display:inline-flex;align-items:center;gap:10px;padding:16px 30px;background:#1A1A1A;color:#fff;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap">
+        Say hello
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:28px 40px;padding-top:28px;border-top:1px solid #F0E0C8">
+      <a href="mailto:venkatasoumyaala@gmail.com" style="display:flex;align-items:center;gap:10px;color:#333;font-size:14.5px;font-weight:600">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        venkatasoumyaala@gmail.com
+      </a>
+      <a href="tel:+919704574742" style="display:flex;align-items:center;gap:10px;color:#333;font-size:14.5px;font-weight:600">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .7 3a2 2 0 01-.5 2.1L8 10a16 16 0 006 6l1.2-1.3a2 2 0 012.1-.5c1 .4 2 .6 3 .7a2 2 0 011.7 2z"/></svg>
+        +91 97045 74742
+      </a>
+      <span style="display:flex;align-items:center;gap:10px;color:#333;font-size:14.5px;font-weight:600">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Andhra Pradesh, India
+      </span>
+      <a href="https://www.linkedin.com/in/ala-venkata-soumya/" target="_blank" rel="noopener" aria-label="LinkedIn" style="display:flex;align-items:center;gap:10px;color:#333;font-size:14.5px;font-weight:600">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--accent-text)" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><circle cx="8" cy="8" r="0.6" fill="var(--accent-text)"/><path d="M12 16v-5m0 0c0-1.5 3-2 3 0.4V16"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<div style="background:#FDF6EC;padding:18px 32px;border-top:1px solid #F0E0C8">
+  <div style="max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+    <p style="font-size:12.5px;color:#6b6b70;margin:0;display:flex;align-items:center;gap:5px">
+      &copy; 2026 Ala Venkata Soumya &middot; Made with
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--accent)" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.1C.5 8.6 2 5 5.6 5 8 5 10 6.4 12 9c2-2.6 4-4 6.4-4C22 5 23.5 8.6 22 11.9 19.5 16.4 12 21 12 21z"/></svg>
+    </p>
+    <a href="#section-hero" aria-label="Back to top" style="color:#6b6b70">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </a>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var burger = document.getElementById('nav-burger');
+  var mobileNav = document.getElementById('mobile-nav');
+  if(burger && mobileNav){
+    burger.addEventListener('click', function(){
+      mobileNav.classList.toggle('open');
+    });
+    mobileNav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ mobileNav.classList.remove('open'); });
+    });
+  }
+
+  var bar = document.getElementById('scroll-progress');
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var el = document.documentElement;
+      var max = el.scrollHeight - el.clientHeight;
+      var pct = max > 0 ? Math.min(100, (el.scrollTop / max) * 100) : 0;
+      if(bar) bar.style.width = pct + '%';
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('is-visible');
+          startCountsIn(en.target);
+          obs.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(function(el){ obs.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  function parseStat(raw){
+    var m = /^([\d,]+(?:\.\d+)?)(.*)$/.exec(raw);
+    if(!m) return {animate:false};
+    var rest = m[2];
+    if(/\d/.test(rest)) return {animate:false};
+    var numStr = m[1];
+    var num = parseFloat(numStr.replace(/,/g,''));
+    var decimals = (numStr.split('.')[1]||'').length;
+    var hasComma = numStr.indexOf(',') !== -1;
+    return {animate:true, num:num, decimals:decimals, suffix:rest, hasComma:hasComma};
+  }
+  function formatCount(val, decimals, suffix, hasComma){
+    var n = decimals > 0 ? Number(val.toFixed(decimals)) : Math.round(val);
+    var s = hasComma ? n.toLocaleString() : String(n);
+    return s + suffix;
+  }
+  function animateCount(el){
+    var raw = el.getAttribute('data-value');
+    var p = parseStat(raw);
+    if(!p.animate){ el.textContent = raw; return; }
+    var duration = 1100;
+    var startTime = performance.now();
+    function tick(now){
+      var t = Math.min(1, (now - startTime) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = t >= 1 ? raw : formatCount(p.num * eased, p.decimals, p.suffix, p.hasComma);
+      if(t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function startCountsIn(container){
+    container.querySelectorAll('[data-count]').forEach(function(el){
+      if(el.getAttribute('data-counted')) return;
+      el.setAttribute('data-counted', '1');
+      animateCount(el);
+    });
+  }
+  // hero stats animate immediately on load (hero is not a .reveal section)
+  document.querySelectorAll('#section-hero [data-count]').forEach(function(el){
+    el.setAttribute('data-counted', '1');
+    animateCount(el);
+  });
+
+  var filterBar = document.getElementById('project-filters');
+  var grid = document.getElementById('project-grid');
+  if(filterBar && grid){
+    filterBar.addEventListener('click', function(e){
+      var btn = e.target.closest('.filter-chip');
+      if(!btn) return;
+      var tag = btn.getAttribute('data-filter');
+      filterBar.querySelectorAll('.filter-chip').forEach(function(b){
+        var active = b === btn;
+        b.style.background = active ? '#0b0b0c' : '#fff';
+        b.style.color = active ? '#fff' : '#333';
+        b.style.border = active ? '1px solid #0b0b0c' : '1px solid #F0E0C8';
+      });
+      grid.querySelectorAll('.proj-card').forEach(function(card){
+        var show = tag === 'All' || card.getAttribute('data-tag') === tag;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  }
+
+  var form = document.getElementById('contact-form');
+  var thanks = document.getElementById('contact-thanks');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      form.style.display = 'none';
+      if(thanks) thanks.style.display = 'block';
+    });
+  }
+})();
+</script>
 </body>
 </html>
