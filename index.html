@@ -55,10 +55,13 @@ button{font-family:inherit}
 .chip-float{animation:floaty 5s ease-in-out infinite}
 .hero-stagger>*{opacity:0;animation:fadeUp .7s ease both}
 .hero-stagger>*:nth-child(1){animation-delay:.05s}
-.hero-stagger>*:nth-child(2){animation-delay:.15s}
-.hero-stagger>*:nth-child(3){animation-delay:.25s}
-.hero-stagger>*:nth-child(4){animation-delay:.35s}
-.hero-stagger>*:nth-child(5){animation-delay:.45s}
+.hero-stagger>*:nth-child(2){animation-delay:.12s}
+.hero-stagger>*:nth-child(3){animation-delay:.19s}
+.hero-stagger>*:nth-child(4){animation-delay:.26s}
+.hero-stagger>*:nth-child(5){animation-delay:.33s}
+.hero-stagger>*:nth-child(6){animation-delay:.40s}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}50%{box-shadow:0 0 0 6px rgba(22,163,74,0)}}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:pulseDot 1.8s ease-in-out infinite;flex:none}
 @keyframes orbDriftA{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-26px,18px) scale(1.06)}}
 @keyframes orbDriftB{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-16px) scale(1.08)}}
 .orb-drift-a{animation:orbDriftA 9s ease-in-out infinite}
@@ -119,6 +122,10 @@ button{font-family:inherit}
   <svg class="spin-ring" aria-hidden="true" viewBox="0 0 400 400" style="position:absolute;top:-80px;right:6%;width:260px;height:260px;opacity:.4"><circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,107,53,.35)" stroke-width="1.5" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
   <div class="hero-grid" style="position:relative;max-width:1180px;margin:0 auto;padding:108px 32px 0;display:flex;align-items:center;gap:60px;flex-wrap:wrap">
     <div class="hero-copy hero-stagger" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left">
+      <span style="display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 16px 7px 12px;margin-bottom:18px">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span style="font-size:12.5px;font-weight:600;color:#fff">Available for new marketing roles</span>
+      </span>
       <span aria-hidden="true" style="display:block;width:56px;height:4px;background:#FF6B35;border-radius:2px;margin-bottom:18px"></span>
       <p style="font-size:13px;font-weight:700;color:#FF6B35;margin:0 0 16px;letter-spacing:.12em;text-transform:uppercase">Digital Marketing Executive &middot; Andhra Pradesh, India</p>
       <h1 style="font-size:clamp(34px,5vw,58px);line-height:1.04;margin:0 0 18px;font-weight:800;color:#fff">Ala Venkata<br><span style="color:#FF6B35">Soumya</span></h1>
