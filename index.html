@@ -47,6 +47,9 @@ button{font-family:inherit}
 .spin-ring{animation:spin 20s linear infinite}
 .meter{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .meter-ring{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.meter-ring{--p:0;transition:--p 1.6s cubic-bezier(.22,.8,.3,1) .2s}
+.reveal.is-visible .meter-ring{--p:var(--t)}
 .meter-ring-inner{width:92px;height:92px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
 .tag-ribbon{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--accent-text);padding:5px 14px 5px 10px;white-space:nowrap;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,9px 50%)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
@@ -214,10 +217,6 @@ button{font-family:inherit}
         <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
       </span>
 <span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
-        Marketing Automation
-        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
-      </span>
-<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
         Social Media Management
         <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
       </span>
@@ -243,10 +242,6 @@ button{font-family:inherit}
       </span>
 <span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
         SEO
-        <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
-      </span>
-<span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
-        Marketing Automation
         <span aria-hidden="true" style="width:5px;height:5px;border-radius:50%;background:var(--accent)"></span>
       </span>
 <span style="display:flex;align-items:center;gap:22px;padding:0 22px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.03em;color:#1A1A1A">
@@ -605,7 +600,7 @@ button{font-family:inherit}
   </div>
   <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px;margin-bottom:40px;max-width:620px;margin-left:auto;margin-right:auto">
     <div class="meter">
-        <div class="meter-ring" style="background:conic-gradient(var(--accent-text) 0% 66%,#F0E0C8 66% 100%)">
+        <div class="meter-ring" style="--t:66;background:conic-gradient(var(--accent-text) 0 calc(var(--p)*1%),#F0E0C8 0)">
           <div class="meter-ring-inner">
             <span class="disp" style="font-size:19px;font-weight:800;color:var(--accent-text)">66%</span>
           </div>
@@ -613,7 +608,7 @@ button{font-family:inherit}
         <p style="font-size:13px;color:#333;font-weight:600;margin:0;max-width:150px;line-height:1.4">Lower cost per install (Apple Search Ads)</p>
       </div>
 <div class="meter">
-        <div class="meter-ring" style="background:conic-gradient(var(--accent-text) 0% 20%,#F0E0C8 20% 100%)">
+        <div class="meter-ring" style="--t:20;background:conic-gradient(var(--accent-text) 0 calc(var(--p)*1%),#F0E0C8 0)">
           <div class="meter-ring-inner">
             <span class="disp" style="font-size:19px;font-weight:800;color:var(--accent-text)">20%</span>
           </div>
@@ -621,7 +616,7 @@ button{font-family:inherit}
         <p style="font-size:13px;color:#333;font-weight:600;margin:0;max-width:150px;line-height:1.4">Higher campaign ROI</p>
       </div>
 <div class="meter">
-        <div class="meter-ring" style="background:conic-gradient(var(--accent-text) 0% 100%,#F0E0C8 100% 100%)">
+        <div class="meter-ring" style="--t:100;background:conic-gradient(var(--accent-text) 0 calc(var(--p)*1%),#F0E0C8 0)">
           <div class="meter-ring-inner">
             <span class="disp" style="font-size:19px;font-weight:800;color:var(--accent-text)">2x</span>
           </div>
@@ -832,7 +827,7 @@ button{font-family:inherit}
         <p style="color:var(--accent-text);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin:0 0 14px">Let's connect</p>
         <h2 style="font-size:clamp(28px,4.4vw,46px);line-height:1.15;color:#1A1A1A;margin:0;font-weight:800">Let's build something<br/>meaningful together.</h2>
       </div>
-      <a href="mailto:venkatasoumyaala@gmail.com" class="btn-dark" style="display:inline-flex;align-items:center;gap:10px;padding:16px 30px;background:#1A1A1A;color:#fff;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap">
+      <a href="#section-contact" class="btn-dark" style="display:inline-flex;align-items:center;gap:10px;padding:16px 30px;background:#1A1A1A;color:#fff;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap">
         Say hello
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -964,6 +959,56 @@ button{font-family:inherit}
   // section becomes visible; data-counted just prevents double-animating
   // the same element if the observer also reaches it.
   startCountsIn(document.body);
+
+  // Project filter chips
+  var chips = document.querySelectorAll('#project-filters .filter-chip');
+  var cards = document.querySelectorAll('#project-grid .proj-card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function(c){
+        var on = c === chip;
+        c.style.background = on ? '#0b0b0c' : '#fff';
+        c.style.color = on ? '#fff' : '#333';
+        c.style.borderColor = on ? '#0b0b0c' : '#F0E0C8';
+      });
+      cards.forEach(function(card){
+        card.style.display = (f === 'All' || card.getAttribute('data-tag') === f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Contact form -> delivered to email
+  var form = document.getElementById('contact-form');
+  var thanks = document.getElementById('contact-thanks');
+  var TO = 'venkatasoumyaala@gmail.com';
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('cf-name').value.trim();
+      var email = document.getElementById('cf-email').value.trim();
+      var msg = document.getElementById('cf-msg').value.trim();
+      var btn = form.querySelector('button[type="submit"]');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = 'Sending...';
+      function done(){
+        form.style.display = 'none';
+        thanks.style.display = 'block';
+      }
+      function fallback(){
+        var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + msg;
+        window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Portfolio enquiry from ' + name) + '&body=' + encodeURIComponent(body);
+        btn.disabled = false; btn.textContent = label;
+      }
+      fetch('https://formsubmit.co/ajax/' + TO, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({name:name, email:email, message:msg, _replyto:email, _subject:'Portfolio enquiry from ' + name, _template:'table'})
+      }).then(function(r){ return r.json(); }).then(function(d){
+        if(d && (d.success === true || d.success === 'true')) done(); else fallback();
+      }).catch(fallback);
+    });
+  }
 })();
 </script>
 </body>
