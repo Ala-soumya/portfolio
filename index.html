@@ -995,22 +995,20 @@ button{font-family:inherit}
         form.style.display = 'none';
         thanks.style.display = 'block';
       }
-      var errBox = form.querySelector('.cf-error');
-      if(!errBox){
-        errBox = document.createElement('p');
-        errBox.className = 'cf-error';
-        errBox.style.cssText = 'display:none;margin:0;font-size:13px;line-height:1.5;color:#C2410C';
-        form.appendChild(errBox);
-      }
-      errBox.style.display = 'none';
       function fallback(reason){
+        console.warn('Auto-send failed:', reason);
         var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + msg;
         var subj = 'Portfolio enquiry from ' + name;
         var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + TO + '&su=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-        errBox.textContent = 'Could not send automatically (' + (reason || 'network error') + '). A Gmail draft has been opened in a new tab - just press Send.';
-        errBox.style.display = 'block';
-        window.open(gmail, '_blank');
-        btn.disabled = false; btn.textContent = label;
+        var note = thanks.querySelector('.cf-note');
+        if(!note){
+          note = document.createElement('p');
+          note.className = 'cf-note';
+          note.style.cssText = 'margin:14px 0 0;font-size:13px;line-height:1.5;color:#6b6b70';
+          thanks.appendChild(note);
+        }
+        note.innerHTML = 'If you don\'t hear back, <a href="' + gmail + '" target="_blank" rel="noopener" style="color:#C2410C;font-weight:600;text-decoration:underline">click here to send it via Gmail</a>.';
+        done();
       }
       fetch('https://formsubmit.co/ajax/' + TO, {
         method: 'POST',
@@ -1019,7 +1017,7 @@ button{font-family:inherit}
       }).then(function(r){ return r.json(); }).then(function(d){
         console.log('FormSubmit response:', d);
         if(d && (d.success === true || d.success === 'true')) done(); else fallback(d && d.message);
-      }).catch(function(err){ console.error(err); fallback(err && err.message); });
+      }).catch(function(err){ fallback(err && err.message); });
     });
   }
 })();
