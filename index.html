@@ -1010,14 +1010,29 @@ button{font-family:inherit}
         note.innerHTML = 'If you don\'t hear back, <a href="' + gmail + '" target="_blank" rel="noopener" style="color:#C2410C;font-weight:600;text-decoration:underline">click here to send it via Gmail</a>.';
         done();
       }
+      var finished = false;
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = setTimeout(function(){
+        if(finished) return;
+        finished = true;
+        if(ctrl) ctrl.abort();
+        fallback('timeout');
+      }, 6000);
+      function settle(ok, reason){
+        if(finished) return;
+        finished = true;
+        clearTimeout(timer);
+        if(ok) done(); else fallback(reason);
+      }
       fetch('https://formsubmit.co/ajax/' + TO, {
+        signal: ctrl ? ctrl.signal : undefined,
         method: 'POST',
         headers: {'Content-Type':'application/json','Accept':'application/json'},
         body: JSON.stringify({name:name, email:email, message:msg, _replyto:email, _subject:'Portfolio enquiry from ' + name, _template:'table', _captcha:'false'})
       }).then(function(r){ return r.json(); }).then(function(d){
         console.log('FormSubmit response:', d);
-        if(d && (d.success === true || d.success === 'true')) done(); else fallback(d && d.message);
-      }).catch(function(err){ fallback(err && err.message); });
+        settle(d && (d.success === true || d.success === 'true'), d && d.message);
+      }).catch(function(err){ settle(false, err && err.message); });
     });
   }
 })();
