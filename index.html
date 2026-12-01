@@ -995,18 +995,31 @@ button{font-family:inherit}
         form.style.display = 'none';
         thanks.style.display = 'block';
       }
-      function fallback(){
+      var errBox = form.querySelector('.cf-error');
+      if(!errBox){
+        errBox = document.createElement('p');
+        errBox.className = 'cf-error';
+        errBox.style.cssText = 'display:none;margin:0;font-size:13px;line-height:1.5;color:#C2410C';
+        form.appendChild(errBox);
+      }
+      errBox.style.display = 'none';
+      function fallback(reason){
         var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + msg;
-        window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Portfolio enquiry from ' + name) + '&body=' + encodeURIComponent(body);
+        var subj = 'Portfolio enquiry from ' + name;
+        var gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + TO + '&su=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+        errBox.textContent = 'Could not send automatically (' + (reason || 'network error') + '). A Gmail draft has been opened in a new tab - just press Send.';
+        errBox.style.display = 'block';
+        window.open(gmail, '_blank');
         btn.disabled = false; btn.textContent = label;
       }
       fetch('https://formsubmit.co/ajax/' + TO, {
         method: 'POST',
         headers: {'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify({name:name, email:email, message:msg, _replyto:email, _subject:'Portfolio enquiry from ' + name, _template:'table'})
+        body: JSON.stringify({name:name, email:email, message:msg, _replyto:email, _subject:'Portfolio enquiry from ' + name, _template:'table', _captcha:'false'})
       }).then(function(r){ return r.json(); }).then(function(d){
-        if(d && (d.success === true || d.success === 'true')) done(); else fallback();
-      }).catch(fallback);
+        console.log('FormSubmit response:', d);
+        if(d && (d.success === true || d.success === 'true')) done(); else fallback(d && d.message);
+      }).catch(function(err){ console.error(err); fallback(err && err.message); });
     });
   }
 })();
